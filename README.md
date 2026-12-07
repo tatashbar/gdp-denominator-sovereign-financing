@@ -115,7 +115,7 @@ in `independent_checks.py`. To rebuild the paper: `pdflatex gdp_denominator.tex`
 
 ## How this work was carried out
 
-This work was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2
+The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2
 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio ("The Studio"),
 https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance;
 see the section of that name in the paper. The author is responsible for the content and for any errors.
