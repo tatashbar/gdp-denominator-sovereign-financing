@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 7 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24915174 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24915175 .
+
 ## What this is
 
 A paper (`paper/gdp_denominator.pdf`, 17 pages, with its LaTeX source), the programs that check its statements
