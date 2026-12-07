@@ -1,0 +1,5 @@
+numpy
+scipy
+numba
+sympy
+sequence-jacobian==1.0.0

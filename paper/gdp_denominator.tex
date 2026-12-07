@@ -1,0 +1,896 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+% Latin Modern is used when it is installed; the paper also builds without it.
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathcal N}
+\newcommand{\T}{\mathcal T}
+\newcommand{\B}{\mathfrak B}
+
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={When the GDP denominator changes sovereign financing: a causal solvability result in a two-household economy}}
+
+\title{When the GDP denominator changes sovereign financing:\\ a causal solvability result in a two-household economy}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Does changing the date of GDP in a sovereign financing rule change the equilibrium, or only the
+reported ratio? If the rule fixes the amount that is actually raised at auction, the date matters. We study
+a two-household economy with hand-to-mouth workers, an active interest-rate rule and one-period nominal
+bills. A rule that fixes real proceeds as a share of current output has no bounded equilibrium near the
+steady state once a fiscal-redistribution parameter exceeds $1/(2R)$; the same rule written on last
+quarter's nominal GDP has a unique one up to a strictly larger threshold. This is not the usual distinction
+between active and passive fiscal policy: a tax rule that stabilizes debt at fixed prices can still fail.
+An average of older nominal GDP levels can reverse the result, so the weights on the vintages matter and not
+their average age. With sticky prices the contrast holds when prices are nearly flexible. At ordinary
+stickiness it holds in computed examples with a 30 percent share of hand-to-mouth households; with a 90
+percent share every rule gives many equilibria, for a reason that does not depend on public debt. In the
+published two-asset model of Auclert, Bard\'oczy, Rognlie and Straub we find no switch in finite-horizon
+solvability, and the ranking of inflation responses varies with the shock. The result concerns the timing of
+an operating cash rule. It is not a recommendation to change an official debt statistic.
+\end{abstract}
+
+\noindent\textbf{Keywords:} fiscal rules; GDP vintages; debt issuance; determinacy; hand-to-mouth households;
+monetary-fiscal interaction.
+
+\noindent\textbf{JEL codes:} E31, E62, E63, H63.
+
+\section{Introduction}
+Public debt can be divided by current, lagged or forecast GDP. Changing an official ratio does nothing by
+itself. Changing an actual auction mandate does: a fixed number of pounds buys fewer real resources when
+today's price level rises. This can matter when changes in tax collections fall on households that spend
+their whole income, because their spending then moves the consumption of the savers who price government debt.
+
+This paper states what the mechanism can and cannot establish. In a two-household endowment economy with an
+active interest-rate rule, a rule that fixes real issuance proceeds as a share of current output has no
+bounded equilibrium near the steady state when a fiscal-redistribution parameter $a$ exceeds $1/(2R)$, where
+$R$ is the steady gross interest rate. If the same numerical target is written on last quarter's nominal
+GDP, a unique bounded equilibrium exists up to the larger threshold $(\phi+1)/(2(R\phi-1))$, where $\phi$ is
+the coefficient of the interest-rate rule (Theorem~\ref{thm:window}). The parameter $a$ is the product of
+the steady proceeds, the share of taxes paid by the hand-to-mouth households and the curvature of the
+savers' utility, divided by the savers' consumption.
+
+Four qualifications are part of the result. First, the effect is not a version of the test for active and
+passive fiscal policy. A tax rule that responds to inherited debt strongly enough to stabilize debt at fixed
+prices can still leave the economy without a bounded equilibrium, because the taxes fall on hand-to-mouth
+households (Proposition~\ref{prop:passive}). Second, the age of the GDP figure is not what matters. A rule
+on the nominal GDP of two quarters ago fails where a rule with equal weights on one and three quarters ago,
+which has the same average age, works; a four-quarter average fails where the latest quarter works
+(Proposition~\ref{prop:vintage}). Third, price stickiness changes the picture, and how it does so depends on
+the share of hand-to-mouth households. With nearly flexible prices the contrast survives
+(Proposition~\ref{prop:flex}). With ordinary stickiness and the 90 percent worker share of our leading
+example, all four rules give many equilibria (Proposition~\ref{prop:sticky}); this is the inverted
+aggregate-demand region of Bilbiie~\cite{bilbiie}, and it arises in the same economy with no public debt at
+all. With a 30 percent worker share the contrast between the current-output and the lagged-nominal rules is
+still present at ordinary stickiness, in computed examples (Section~\ref{sec:share}). Fourth, in the
+published two-asset heterogeneous-agent model of Auclert, Bard\'oczy, Rognlie and Straub~\cite{abrs}, a
+comparison of the latest quarter with a four-quarter average of nominal GDP gives different impulse
+responses but no switch between a solvable and an unsolvable finite-horizon system (Section~\ref{sec:abrs}).
+
+The contribution is therefore narrow. It is an analytical result on the timing of a hard issuance rule in a
+transparent model, with the limits of that result worked out in the same model, and a negative control in a
+published quantitative model. It is not a claim about how any debt office operates, and not a policy
+recommendation. Section~\ref{sec:inst} explains why the fiscal rules of the United Kingdom and of the
+European Union are not rules of this kind.
+
+\section{Related literature}
+Leeper~\cite{leeper} gives the classification of monetary and fiscal policies into active and passive, and
+Bianchi and Melosi~\cite{bm} study how expected fiscal regimes shape inflation. Kaplan, Moll and
+Violante~\cite{kmv} show why the fiscal response matters for monetary transmission with heterogeneous
+households, and Angeletos, Lian and Wolf~\cite{alw} study deficit financing and inflation with households
+that are not Ricardian.
+
+The closest earlier results concern the failure of the active/passive classification when Ricardian
+equivalence does not hold. Rachel and Ravn~\cite{rr} show, in a perpetual-youth model, that the distinction
+between active and passive fiscal policy loses its sharpness, and that with an active interest-rate rule the
+set of fiscal rules with no bounded equilibrium is larger than with a representative agent. Our
+Proposition~\ref{prop:passive} is a statement of the same kind in a two-household model with a different
+channel, the incidence of taxes on hand-to-mouth households. Dupraz and Rogantini Picco~\cite{drp} derive
+fiscal requirements for price stability with non-Ricardian households, Leith and von Thadden~\cite{lvt}
+study debt-targeting rules with non-Ricardian consumers, and Rossi~\cite{rossi} adds public debt and a
+fiscal rule to a model with rule-of-thumb consumers and finds that the combinations of monetary and fiscal
+rules that give determinacy depend on the share of such consumers. On the form of the fiscal target, Reicher~\cite{reicher}
+finds that a rule that targets the ratio of debt to GDP can be destabilizing where a rule that targets the
+level of debt is not, Ferrero~\cite{ferrero} that the exact definition of a strict debt target changes
+determinacy, and Schmitt-Groh\'e and Uribe~\cite{sgu} that a balanced-budget rule can by itself create
+indeterminacy. None of these papers compares dates or vintages of GDP in the rule. Our search found no
+earlier statement that the date of the GDP figure in an issuance rule decides whether a bounded equilibrium
+exists.
+
+The behaviour of our sticky-price economy at a high share of hand-to-mouth households is the inverted
+aggregate-demand logic of Bilbiie~\cite{bilbiie}; see also Gal\'i, L\'opez-Salido and Vall\'es~\cite{glv}.
+The counting of stable and unstable roots is that of Blanchard and Kahn~\cite{bk}; we use an operator form
+of it because the conclusions are stated for all bounded non-anticipating processes and for the nonlinear
+model. The price-adjustment cost is that of Rotemberg~\cite{rotemberg}.
+
+\section{What changes when the denominator is dated differently}\label{sec:rules}
+Let $P_t$ be the price level, $\Pi_t=P_t/P_{t-1}$ gross inflation, $I_t$ the gross nominal rate on a
+one-period nominal bill, $B_t$ the real proceeds of the bill issued at $t$, and $Q_t=I_tP_tB_t$ its face
+value. The Treasury pays the contractual amount of the bill that falls due, not a market value:
+\begin{equation}
+ T_t=G_t+\frac{Q_{t-1}}{P_t}-B_t, \label{eq:budget}
+\end{equation}
+where $T_t$ are real taxes and $G_t$ real purchases. Let $D_t$ be a denominator measured in today's goods,
+$A>0$ the steady ratio of proceeds to the denominator, and $u_t$ an innovation to the target. We consider
+two hard rules,
+\begin{equation}
+ B_t^{M}=Ae^{u_t}D_t,\qquad B_t^{F}=Ae^{u_t}D_t\,\frac{R}{I_t}, \label{eq:rules}
+\end{equation}
+where $R$ is the steady gross rate. The \emph{market} rule fixes the real proceeds. The \emph{face} rule
+fixes the real face value $Q_t/P_t=ARe^{u_t}D_t$; the factor $R$ gives both rules the same steady proceeds.
+Three denominators are of interest. With $D_t=Y_t$ the target is a share of current real output. With
+$D_t=P_{t-1}Y_{t-1}/P_t$ it is a share of last quarter's nominal GDP, a number of pounds that is known
+before today's prices are. With $D_t=Y_{t-1}$ it would be a share of last quarter's real GDP. Steady output
+is one.
+
+\paragraph{An accounting equivalence.} If the government changes the denominator from $D_t$ to $D_t'$ and
+at the same time changes the target from $u_t$ to $u_t+\log(D_t/D_t')$, nothing changes: $B_t$, $Q_t$ and
+$T_t$ are the same on every history. In the same way a face rule with target $u_t+\log(I_t/R)$ is the
+market rule. A different ratio is therefore a different policy only if the numerical target is held fixed
+when the denominator changes. That is the experiment of this paper. For example, replacing last quarter's
+real GDP by last quarter's nominal GDP at a fixed target divides today's proceeds by $\Pi_t$. To first
+order this changes the issue by $-A\pi_t$ and taxes by $A\pi_t-RA\pi_{t-1}$, where $\pi_t=\log\Pi_t$; the
+lagged term is the smaller repayment of the smaller issue of the quarter before.
+
+\section{The endowment economy with two households}\label{sec:tank}
+\subsection{The model}
+Output $Y$ and purchases $G$ are constant. Hand-to-mouth workers consume $C_{w,t}=e_w-\omega T_t$, where
+$e_w$ is their endowment and $\omega>0$ is the share of taxes that they pay. Savers consume the rest,
+$C_{s,t}=Y-G-C_{w,t}$, and hold the bill. Their utility is of constant relative risk aversion $\gamma>0$ and
+their discount factor is $\beta$, so the steady gross rate is $R=1/\beta>1$. The interest-rate rule is
+$I_t=R\Pi_t^{\phi}$ with $\phi>R$. Endowments are such that both consumptions and the supply of bills are
+positive in the steady state, in which $\Pi=1$, $B=A$ and $T^*=G+(R-1)A$. The savers' Euler equation for
+the bill is
+\begin{equation}
+ C_{s,t}^{-\gamma}=\beta I_t\,\E_t\!\left[C_{s,t+1}^{-\gamma}/\Pi_{t+1}\right]. \label{eq:euler}
+\end{equation}
+An equilibrium is a process for inflation such that \eqref{eq:budget}, one of the rules \eqref{eq:rules},
+the interest-rate rule and \eqref{eq:euler} hold. For bounded processes near the steady state these
+conditions are also sufficient for the savers' optimum, by concavity, because the transversality condition
+holds.
+
+\subsection{Bounded non-anticipating processes}
+The innovation $u_t$ is independent over time, bounded and of mean zero. Let $\B$ be the space of bounded
+processes $x_t=\xi(u_t,u_{t-1},\dots)$ with the supremum norm. These are the stationary processes that
+depend only on the history of the fiscal innovation; no other source of randomness is allowed. On $\B$
+define the conditional lead, the lag and the news operator,
+\[
+ (Fx)_t=\E_t x_{t+1},\qquad (Lx)_t=x_{t-1},\qquad \N=I-LF,\quad (\N x)_t=x_t-\E_{t-1}x_t .
+\]
+Then $FL=I$, $\N L=0$, $F\N=0$, $Fu=0$ and $\N u=u$. Both $F$ and $L$ have norm at most one, and the range
+of $L$ is the kernel of $\N$: a process is known one period ahead exactly when it has no news. The operators
+$F$ and $L$ do not commute, and all the results below come from the difference $I-LF=\N$.
+
+\begin{lemma}\label{lem:inv}
+If $|\rho|<1$, then $I-\rho F$ and $I-\rho L$ are invertible on $\B$, with inverses $\sum_k\rho^kF^k$ and
+$\sum_k\rho^kL^k$ of norm at most $1/(1-|\rho|)$, and $L-\rho=(I-\rho F)L$. If $|\rho|>1$, then $L-\rho$ is
+invertible with an inverse of norm at most $1/(|\rho|-1)$.
+\end{lemma}
+\begin{proof}
+The series converge in norm. The identity is $FL=I$. For $|\rho|>1$, $L-\rho=-\rho(I-L/\rho)$.
+\end{proof}
+
+\begin{lemma}[Operators of the form $FS(L)$]\label{lem:factor}
+Let $S$ be a real polynomial with no root on the unit circle, and let $\T=FS(L)$. Let $\rho_1,\dots,\rho_k$
+be the roots of $S$ in the open unit disk, counted with multiplicity, and write
+$S(x)=E(x)\prod_{i\le k}(x-\rho_i)$, so that $E(L)$ is invertible. Then
+\[
+ \T=\prod_{i\le k}(I-\rho_iF)\,L^{k-1}E(L)\quad(k\ge1),\qquad \T=FE(L)\quad(k=0).
+\]
+\begin{enumerate}
+\item[(a)] If $k=1$, $\T$ is invertible.
+\item[(b)] If $k=2$, $\T$ is injective and bounded below, and $\T x=g$ has a solution exactly when
+$\N\big[(I-\rho_1F)^{-1}(I-\rho_2F)^{-1}g\big]=0$.
+\item[(c)] If $k=0$, $\T$ is onto and $\T x=g$ has the solutions $x=E(L)^{-1}(Lg+w)$, one for every $w$ in
+the range of $\N$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By $FL=I$, $\prod_{i\le k}(I-\rho_iF)L^k=\prod_{i\le k}(L-\rho_i)$: expand the product in powers of $F$ and
+use $F^jL^k=L^{k-j}$. Hence $S(L)=\prod(I-\rho_iF)L^kE(L)$, and $F$ commutes with the product, so
+$\T=\prod(I-\rho_iF)FL^kE(L)$, which is the formula. (a) is then Lemma~\ref{lem:inv}. In (b), $L$ is an
+isometry, so $\T$ is bounded below, and $\T x=g$ means $LE(L)x=(I-\rho_1F)^{-1}(I-\rho_2F)^{-1}g$; the
+right side must lie in the range of $L$, the kernel of $\N$, and then $x$ is $E(L)^{-1}F$ applied to it.
+In (c), $FE(L)x=g$ means $E(L)x=Lg+w$ with $Fw=0$, that is $w=\N w$.
+\end{proof}
+
+In the language of Blanchard and Kahn~\cite{bk}, the equations below have one free value at each date, the
+inflation surprise, and the roots of $S$ inside the unit disk are the unstable roots of the forward
+recursion. One such root fixes the surprise. Two leave two conditions on one free value and in general no
+solution. None leaves the surprise free.
+
+\begin{lemma}[From the linear to the nonlinear model]\label{lem:nonlinear}
+Let $X,Y$ be Banach spaces and $\Phi:X\times\mathbb R\to Y$ twice continuously differentiable near $(0,0)$
+with $\Phi(0,0)=0$. Put $\T=\partial_x\Phi(0,0)$ and $g=-\partial_\varepsilon\Phi(0,0)$.
+\begin{enumerate}
+\item[(a)] If $\T$ is invertible, then for small $\varepsilon$ the equation $\Phi(x,\varepsilon)=0$ has
+exactly one small solution, and it equals $\varepsilon\T^{-1}g$ to first order.
+\item[(b)] If $\T$ is bounded below and $g$ is not in its range, there are $\delta,\varepsilon_0>0$ such
+that $\Phi(x,\varepsilon)=0$ has no solution with $\|x\|\le\delta$ when $0<|\varepsilon|<\varepsilon_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is the implicit function theorem. For (b), the range of $\T$ is closed, so $g$ is at a distance $d>0$
+from it. Write $\Phi(x,\varepsilon)=\T x-\varepsilon g+r$ with $\|r\|\le K(\|x\|^2+\varepsilon^2)$ on a
+ball, and let $\|\T x\|\ge m\|x\|$. If $\Phi(x,\varepsilon)=0$ and $\|x\|\le\delta\le m/(2K)$, then
+$m\|x\|\le|\varepsilon|\|g\|+K\delta\|x\|+K\varepsilon^2$, so $\|x\|\le c|\varepsilon|$ for a constant $c$.
+Then $|\varepsilon|d\le\|\varepsilon g-\T x\|=\|r\|\le K(c^2+1)\varepsilon^2$, which fails for small
+$\varepsilon\neq0$.
+\end{proof}
+In the model, $x$ is the inflation process in $\B$, the shock is $\varepsilon u$ for a fixed process $u$,
+and $\Phi$ is the residual of the Euler equation after the budget, the issuance rule and the interest-rate
+rule are substituted. It is built from smooth functions applied date by date, from $L$ and from $F$, so it
+is smooth on $\B$.
+
+\subsection{The linear equation}
+Let $\pi_t=\log\Pi_t$, $\tau_t=T_t-T^*$, $b_t=B_t-A$, and let $\mu_t$ be the deviation of the logarithm of
+the savers' marginal utility. Since $C_{s,t}$ rises by $\omega$ for each unit of taxes,
+\[
+ \mu=-\kappa\tau,\qquad \kappa=\frac{\gamma\omega}{C_s^*},\qquad a=A\kappa .
+\]
+The Euler equation and the interest-rate rule give $(\phi I-F)\pi=(I-F)\mu$. Each of the four rules gives
+$b=A(u-\alpha\pi)$ with
+\[
+\begin{array}{lcc}
+\text{denominator}&\text{market rule}&\text{face rule}\\ \hline
+\text{current real output}&\alpha=0&\alpha=\phi\\
+\text{last quarter's nominal GDP}&\alpha=1&\alpha=1+\phi .
+\end{array}
+\]
+Linearizing \eqref{eq:budget}, with $r_l=R(\phi-\alpha)$ and $r_c=\alpha-R$,
+\begin{equation}
+ \tau=A\big\{(RL-I)u+(r_lL+r_cI)\pi\big\}. \label{eq:tax}
+\end{equation}
+Substituting in the Euler equation and using $FL=I$ and $Fu=0$,
+\begin{equation}
+ \T\pi=g,\qquad \T=ar_lL+(\phi-ar_l+ar_c)I-(1+ar_c)F,\qquad g=a\big[(R+1)I-RL\big]u. \label{eq:tank}
+\end{equation}
+Here $\T=FS(L)$ with
+\begin{equation}
+ S(x)=ar_lx^2+(\phi-ar_l+ar_c)x-(1+ar_c). \label{eq:S}
+\end{equation}
+For the source $g$ of \eqref{eq:tank}, $Fg=-aRu$ and $F^2g=0$, so the condition of
+Lemma~\ref{lem:factor}(b) is
+\begin{equation}
+ \N\big[(I-\rho_1F)^{-1}(I-\rho_2F)^{-1}g\big]=a\big[R+1-R(\rho_1+\rho_2)\big]u=0. \label{eq:defect}
+\end{equation}
+
+\begin{theorem}[A window in which the lagged nominal denominator restores equilibrium]\label{thm:window}
+Let $\phi>R>1$ and $a>0$, and put
+\[
+ a_M=\frac1{2R},\qquad a_N=\frac{\phi+1}{2(R\phi-1)} .
+\]
+Then $a_M<a_N<1/(R-1)$, and for the linear equation \eqref{eq:tank} with $u\neq0$:
+\begin{enumerate}
+\item[(i)] under the market rule on current output there is exactly one bounded solution if $a<a_M$ and
+none if $a>a_M$;
+\item[(ii)] under the market rule on last quarter's nominal GDP there is exactly one bounded solution if
+$a<a_N$ and none if $a_N<a<1/(R-1)$;
+\item[(iii)] under both face rules there is exactly one bounded solution for every $a$.
+\end{enumerate}
+In case of a unique solution the nonlinear economy has, for small shocks, exactly one equilibrium in $\B$
+near the steady state. In case of no solution it has, for small non-zero shocks, no equilibrium in $\B$ near
+the steady state. For $a_M<a<a_N$, writing the same numerical target on last quarter's nominal GDP instead
+of current output therefore restores a bounded equilibrium.
+\end{theorem}
+\begin{proof}
+The two inequalities between the thresholds are $R(\phi+1)>R\phi-1$ and
+$(\phi+1)(R-1)<2(R\phi-1)$, which is $\phi>1$.
+
+(i) For $\alpha=0$, $S(x)=(\phi x-1)(aRx+1-aR)$. The root $1/\phi$ is inside the unit disk. The root
+$\rho_2=1-1/(aR)$ is inside exactly when $a>a_M$; this includes $aR=1$, where $\rho_2=0$ and $\T$ has no
+lead term. If $a<a_M$, Lemma~\ref{lem:factor}(a) applies. If $a>a_M$, the bracket in \eqref{eq:defect} is
+$R+1-R/\phi-R+1/a=1-R/\phi+1/a>0$, so there is no solution.
+
+(ii) For $\alpha=1$, $S(x)=aR(\phi-1)x^2+(\phi-aR(\phi-1)-a(R-1))x-(1-a(R-1))$, with
+$S(0)=-(1-a(R-1))<0$, $S(1)=\phi-1>0$ and $S(-1)=2a(R\phi-1)-(\phi+1)$. The leading coefficient is
+positive, so one root lies in $(0,1)$ and the other is negative. The negative root lies in $(-1,0)$ exactly
+when $S(-1)>0$, that is $a>a_N$. If $a<a_N$, only the positive root is inside and
+Lemma~\ref{lem:factor}(a) applies. If $a>a_N$, both are inside, $\rho_1+\rho_2<1$, the bracket in
+\eqref{eq:defect} exceeds one and there is no solution.
+
+(iii) For $\alpha=\phi$, $r_l=0$ and $S$ has the single root $(1+a(\phi-R))/(\phi+a(\phi-R))\in(0,1)$. For
+$\alpha=1+\phi$, $S(x)=-aRx^2+(\phi+aR+a(1+\phi-R))x-(1+a(1+\phi-R))$ has $S(0)<0$, $S(1)=\phi-1>0$ and a
+negative leading coefficient, so one root is in $(0,1)$ and one exceeds one.
+
+The statements on the nonlinear economy follow from Lemma~\ref{lem:nonlinear}, since $\T$ is invertible in
+the first case and bounded below with $g$ outside its range in the second. Nothing is claimed at $a=a_M$
+and $a=a_N$, where a root lies on the unit circle.
+\end{proof}
+
+\paragraph{Why the date matters.} Under the rule on current output, real proceeds do not respond to prices.
+By \eqref{eq:tax} with $\alpha=0$, inflation today lowers taxes today, because it erodes the bill that
+falls due (coefficient $-RA$), and it raises taxes tomorrow, because the interest-rate rule raises the rate
+on the bill issued today (coefficient $R\phi A$). Taxes fall on workers, whose spending moves the savers'
+consumption, so both terms enter the savers' Euler equation. The second term makes last quarter's inflation
+a state variable, and when $a>1/(2R)$ the feedback from it is too strong for the one free value, the
+inflation surprise, to offset. Under the rule on last quarter's nominal GDP, surprise inflation also lowers
+today's real proceeds one for one. The coefficient on current inflation in taxes becomes $-(R-1)A$ instead
+of $-RA$, and that on lagged inflation becomes $R(\phi-1)A$ instead of $R\phi A$. Both feedbacks are weaker,
+and the threshold rises from $a_M$ to $a_N$.
+
+\paragraph{Numbers.} At $R=1.01$ and $\phi=1.5$ the thresholds are $a_M=0.49505$ and $a_N=2.42718$. With
+$A=0.16$, $\gamma=\omega=1$ and $C_s^*=0.20$ one has $a=0.8$: the rule on current output has no bounded
+equilibrium, and the rule on last quarter's nominal GDP has one. At $a=2.6$ both market rules fail. These
+are examples chosen to show the mechanism. They are not a calibration to any country.
+
+\section{A tax rule that responds to inherited debt is a different test}\label{sec:passive}
+A hard denominator is not the familiar response of the primary surplus to inherited debt. To separate the
+two, keep the economy of Section~\ref{sec:tank} and remove the hard target. Let $\ell_t$ be the deviation of
+the real amount that falls due at $t$, $Q_{t-1}/P_t$, and let taxes follow $\tau=\psi\ell+\zeta u$ with
+$0<\psi<1$ and $\zeta\neq0$; issuance is what remains, $b=\ell-\tau$. At fixed prices the amount due evolves
+with root $s=R(1-\psi)$, and the usual condition for a passive fiscal rule is $s<1$. With prices free,
+\begin{equation}
+ (I-sL)\ell=RA(\phi L-I)\pi-R\zeta Lu,\qquad
+ (\phi I-F)\pi=\kappa(F-I)(\psi\ell+\zeta u). \label{eq:passive}
+\end{equation}
+
+\begin{proposition}[Passive at fixed prices is not enough]\label{prop:passive}
+Let $s=R(1-\psi)<1$ and $x=Ra\psi$, with $x\neq(1+s)/2$ and $u\neq0$. The system \eqref{eq:passive} has
+exactly one bounded solution if $x<(1+s)/2$ and none if $x>(1+s)/2$. The corresponding statements hold for
+the nonlinear economy near the steady state.
+\end{proposition}
+\begin{proof}
+A process vanishes exactly when its lead and its news vanish. The lead of the first equation of
+\eqref{eq:passive} is $(F-s)\ell=RA(\phi I-F)\pi-R\zeta u$; with the second equation it becomes
+\begin{equation}
+ (1-x)F\ell+(x-s)\ell=-R\zeta(1+a)u. \label{eq:reduced}
+\end{equation}
+The news of the first equation is $\N\ell=-RA\,\N\pi$. So \eqref{eq:passive} is equivalent to its second
+equation, \eqref{eq:reduced} and $\N\ell=-RA\,\N\pi$.
+
+Let $x<(1+s)/2$. Then $x<1$, and \eqref{eq:reduced} reads $F\ell=z\ell+fu$ with $z=(s-x)/(1-x)\in(-1,1)$
+and $f=-R\zeta(1+a)/(1-x)$. Its solutions are $\ell=(I-zL)^{-1}(fLu+w)$, one for each $w=\N\ell$ in the
+range of $\N$. Since $F^k\ell=z^k\ell+fz^{k-1}u$ for $k\ge1$, the second equation of \eqref{eq:passive}
+gives the unique
+\[
+ \pi=\kappa\Big\{\psi(z-1)\Big(\frac{\ell}{\phi-z}+\frac{fu}{\phi(\phi-z)}\Big)+\frac{(\psi f-\zeta)u}{\phi}\Big\},
+ \qquad
+ \N\pi=\kappa\Big\{\frac{\psi(z-1)}{\phi-z}\,w+\Big[\frac{\psi f(\phi-1)}{\phi(\phi-z)}-\frac{\zeta}{\phi}\Big]u\Big\}.
+\]
+The condition $w=-RA\,\N\pi$ is then a linear equation for $w$ with coefficient
+$1+x(z-1)/(\phi-z)=(\phi-s)/(\phi-z)>0$, because $z(1-x)=s-x$. It has one solution, a multiple of $u$.
+
+Let $x>(1+s)/2$. If $x\neq1$ then $|z|>1$, and in either case the only bounded solution of
+\eqref{eq:reduced} is $\ell=cu$ with $c=-R\zeta(1+a)/(x-s)$. Then $\pi=-\kappa(\psi c+\zeta)u/\phi$, and
+$\N\ell=-RA\,\N\pi$ requires $(\phi-x)c=Ra\zeta$, that is $x=\phi+a(\phi-s)$. But $x=a(R-s)$ and $\phi>R$,
+so this is impossible.
+
+In the first case the linear map is invertible. In the second it is bounded below, because
+\eqref{eq:reduced} and the second equation of \eqref{eq:passive} bound $\ell$ and then $\pi$ by the
+residuals, and the source is outside its range. Lemma~\ref{lem:nonlinear} applies.
+\end{proof}
+
+With $\psi=0.8$, $R=1.01$, $\phi=1.5$ and $a=0.8$, debt is stable at fixed prices ($s=0.202$), but
+$x=0.6464>0.601=(1+s)/2$ and there is no bounded equilibrium. At the same $a$ the hard rule on last
+quarter's nominal GDP has one (Theorem~\ref{thm:window}). There is no conflict with the
+representative-agent result: without the redistribution channel, $a=0$, the condition $x<(1+s)/2$ always
+holds and $s<1$ is the whole test. That the active/passive classification loses its force without Ricardian
+equivalence is the theme of Rachel and Ravn~\cite{rr}; the proposition gives a closed-form case of it with
+hand-to-mouth households.
+
+\section{Endogenous output and sticky prices}\label{sec:sticky}
+\subsection{The economy}
+Utility is logarithmic in consumption, with a separable disutility of labour of unit inverse Frisch
+elasticity. Output is linear in labour and prices are set subject to a quadratic adjustment cost as in
+Rotemberg~\cite{rotemberg}. Purchases are constant. Workers are a share $\lambda$ of the population. In the
+steady state both groups work one unit per head and consume the same amount per head, the real wage is
+$w^*=0.95$, and $G=0.1$, $R=1.01$, $\phi=1.5$. All changes in taxes fall on workers; the steady tax of the
+workers is $\lambda(w^*-(1-G))$ and the savers pay the rest of $T^*=G+(R-1)A$. Profits go to savers.
+
+Let $\widehat w$ be the deviation of the logarithm of the real wage, $y$ that of output and $x_w$ the
+deviation of the workers' total consumption. The labour-supply conditions and goods-market clearing give
+$\widehat w=My$ with $M=1+1/(1-G)$; equal steady consumption per head makes the wealth effects depend on
+total consumption only. The workers' budget and labour supply give $x_w=m_w\widehat w-d_w\tau$ with
+$d_w=[1+w^*/(1-G)]^{-1}$ and $m_w=2\lambda w^*d_w$. Hence
+\[
+ \mu=-\kappa_yy-\kappa_\tau\tau,\qquad \kappa_y=\frac{1-Mm_w}{C_s^*},\qquad \kappa_\tau=\frac{d_w}{C_s^*},
+ \qquad C_s^*=(1-\lambda)(1-G).
+\]
+Price setting gives $y=\varsigma(I-\beta F)\pi$, where $\varsigma$ is the reciprocal of the slope of the
+Phillips curve times $M$. With the markup implied by $w^*$, $\varsigma=1$ corresponds to an adjustment-cost
+coefficient of about 40.
+
+The denominator now moves with output. Let $H=I$ for the rules on current output and $H=L$ for the rules on
+last quarter's nominal GDP. Then $b=A(u-\alpha\pi+Hy)$, and with $a=A\kappa_\tau$ the equation for inflation
+is
+\begin{equation}
+ (\T+E_\varsigma)\pi=g,\qquad E_\varsigma=-\varsigma\big[\kappa_y(F-I)+a(F-I)(RL-I)H\big](I-\beta F),
+ \label{eq:stickyop}
+\end{equation}
+with $\T$ and $g$ as in \eqref{eq:tank}.
+
+The leading example has $\lambda=0.9$ and $A=0.16$. Then $\kappa_y=-8.4024$, $\kappa_\tau=5.4054$ and
+$a=0.8649$, which lies between $a_M$ and $a_N$. The steady tax of the workers is $0.045$ and total taxes
+are $0.1016$.
+
+\subsection{Nearly flexible prices}
+\begin{proposition}\label{prop:flex}
+In the leading example with $\varsigma=1/4000$, the equation \eqref{eq:stickyop} has exactly one bounded
+solution under the market rule on last quarter's nominal GDP and under both face rules, and no bounded
+solution under the market rule on current output when $u\neq0$. The same holds for the nonlinear economy
+near the steady state.
+\end{proposition}
+\begin{proof}
+Since $F$ and $L$ have norm at most one, $\|E_\varsigma\|\le2\varsigma(1+\beta)(|\kappa_y|+a(R+1))<0.01010$.
+For the three rules of the first statement $\T=c(F-z_2)(I-z_1L)$ with $|z_1|<1<|z_2|$, where $z_i$ are the
+reciprocals of the roots of $S$ and $c$ is the coefficient of $F$ (for the face rule on current output
+$z_1=0$). By Lemma~\ref{lem:inv}, $\|\T^{-1}\|\le1/(|c|(|z_2|-1)(1-|z_1|))$, which is below $3.871$, $2.001$
+and $2.001$ for the three rules. Each bound times $0.01010$ is below one, so $\T+E_\varsigma$ is invertible.
+
+For the market rule on current output both roots of $S$ are inside, $\T=K(F)L$ with $K(F)=c(F-z_1)(F-z_2)$
+and $|z_i|>1$. Put $A_0=FK(F)^{-1}$ and $U=\N K(F)^{-1}$, so that $A_0\T=I$, $U\T=0$,
+$\|A_0\|<2.678$ and $\|U\|<5.356$. By \eqref{eq:defect}, $Ug=\theta u$ with $|\theta|>0.978$. If
+$(\T+E_\varsigma)\pi=g$, then $\pi=A_0(g-E_\varsigma\pi)$, so
+$\|\pi\|\le\|A_0\|\,\|g\|/(1-\|A_0\|\|E_\varsigma\|)<7.20\,\|u\|$, using $\|g\|\le a(2R+1)\|u\|$. Also
+$Ug=UE_\varsigma\pi$, but $\|UE_\varsigma\pi\|<5.356\cdot0.01010\cdot7.20\,\|u\|<0.390\,\|u\|$, while
+$\|Ug\|>0.978\,\|u\|$. So there is no solution. The same estimates with a residual on the right show that
+$g$ is at a positive distance from the range of $\T+E_\varsigma$, and $A_0(\T+E_\varsigma)=I+A_0E_\varsigma$
+is invertible, so $\T+E_\varsigma$ is bounded below. Lemma~\ref{lem:nonlinear} gives the nonlinear
+statements.
+\end{proof}
+The value $\varsigma=1/4000$ means almost flexible prices. The proposition shows that the result of
+Theorem~\ref{thm:window} is not confined to an endowment economy. It says nothing about ordinary stickiness.
+
+\subsection{Ordinary stickiness with a 90 percent worker share}
+\begin{proposition}\label{prop:sticky}
+In the leading example, for every $\varsigma\in[1,4]$ and each of the four rules, the equation
+\eqref{eq:stickyop} has, for every bounded process $w$ in the range of $\N$, exactly one bounded solution
+with $\N\pi=w$. There are therefore many bounded solutions, and for small shocks many equilibria of the
+nonlinear economy near the steady state.
+\end{proposition}
+The proof is in Appendix~\ref{app:sticky}. The range $\varsigma\in[1,4]$ corresponds to adjustment-cost
+coefficients of about 40 to 160. The multiplicity does not need a sunspot: different multiples of the same
+fiscal innovation serve as $w$.
+
+\begin{remark}[The inverted region]\label{rem:inverted}
+This multiplicity is not caused by the financing rule. With $\lambda=0.9$ the coefficient $\kappa_y$ is
+negative: when output rises, the workers' consumption rises by more than output and the savers' consumption
+falls. This is the inverted aggregate-demand logic of Bilbiie~\cite{bilbiie}, and here it holds whenever
+$\lambda>1/(2Mw^*d_w)=0.5125$. In that region an active interest-rate rule gives multiplicity without any
+public debt. With $A=0$ the equation is $(\phi I-F)\pi=\varsigma\kappa_y(F-I)(I-\beta F)\pi$, a second-order
+equation in $F$ with no lag, and it has many bounded solutions exactly when
+$-\varsigma\kappa_y>(\phi+1)/(2(1+\beta))$. In the leading example this is $\varsigma>0.0748$. So for
+$\varsigma\in[1,4]$ the economy has many equilibria whatever the denominator of the issuance rule, and the
+proposition does not show that stickiness by itself removes the difference between the rules.
+\end{remark}
+
+\subsection{A smaller worker share}\label{sec:share}
+To see what stickiness does outside the inverted region we lower the worker share to $\lambda=0.3$ and
+leave everything else unchanged. Then $\kappa_y=0.6581>0$ and $\kappa_\tau=0.7722$, and without public debt
+the economy has a unique bounded solution. Because the savers' consumption is larger, the same value of $a$
+needs more debt. We take $A=1.12$, which gives the $a=0.8649$ of the leading example and is 28 percent of
+annual output, and $A=2.4$, which gives $a=1.8533$ and is 60 percent of annual output. Both values of $a$
+lie between $a_M$ and $a_N$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Bounded solutions of the sticky-price economy for two worker shares}\label{tab:share}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$\lambda=0.9$, $A=0.16$} & \multicolumn{2}{c}{$\lambda=0.3$, $A=1.12$ or $2.4$}\\
+Rule & $\varsigma=1/4000$ & $\varsigma\in[1,4]$ & $\varsigma=1/4000$ & $\varsigma=1,2,4$\\
+\midrule
+Current output, market & none & many & none & none\\
+Current output, face & one & many & one & none\\
+Last quarter's nominal GDP, market & one & many & one & one\\
+Last quarter's nominal GDP, face & one & many & one & one\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+\emph{Note:} ``One'', ``none'' and ``many'' refer to bounded solutions of the linear equation
+\eqref{eq:stickyop} that are moving averages of the innovation $u$. The first two columns are
+Propositions~\ref{prop:flex} and~\ref{prop:sticky}. The last two columns are computations in exact rational
+arithmetic at the values of $\varsigma$ shown (Appendix~\ref{app:replication}); they are not proved for an
+interval of $\varsigma$. A count of roots in floating-point arithmetic on a grid of 301 values of
+$\varsigma$ in $[1,4]$ gives the same entries for $A=1.12$.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:share} gives the result. With a 30 percent worker share and ordinary stickiness, both rules
+on current output have no bounded solution, and both rules on last quarter's nominal GDP have exactly one.
+The contrast of Theorem~\ref{thm:window} is therefore still present, and here it also separates the two
+face rules, which the endowment economy does not. The reason for ``none'' and ``one'' is the count of
+Section~\ref{sec:tank}: the equation now has two free values at each date, and in every computed case the
+number of unstable roots is three for the rules on current output and two for the rules on last quarter's
+nominal GDP. These entries
+are computed examples at two levels of debt and three values of $\varsigma$. They are not a theorem, and we
+have not mapped the set of parameters on which they hold.
+
+\section{The age of the GDP figure is not enough: weights on vintages}\label{sec:vintage}
+Return to the endowment economy and let the market rule use weights $w_j\ge0$ on the nominal GDP of $j\ge1$
+quarters ago, with $\sum_jw_j=1$: $D_t=\sum_jw_jP_{t-j}Y/P_t$. To first order the denominator moves by
+$-q(L)\pi$ with
+\[
+ q(x)=\sum_jw_j\big(1+x+\dots+x^{j-1}\big),
+\]
+so that $b=A(u-q(L)\pi)$. The value $q(-1)$ is the total weight on odd lags. It is not a function of the
+average age $\sum_jjw_j$. Repeating the steps that led to \eqref{eq:tank},
+\begin{equation}
+ \T\pi=g,\qquad \T=FS(L),\qquad
+ S(x)=\phi x-1+a(x-1)\big\{R\phi x-R+(1-Rx)q(x)\big\}, \label{eq:Svint}
+\end{equation}
+with the same $g$. For $q=1$ this is \eqref{eq:S} with $\alpha=1$.
+
+\begin{proposition}[Same average age, different outcome]\label{prop:vintage}
+Let $R=1.01$, $\phi=1.5$ and $a=0.9$, and let $u\neq0$. For the linear equation \eqref{eq:Svint}:
+\begin{enumerate}
+\item[(i)] with the latest quarter only, $S$ has one root in the unit disk ($0.7254$) and there is exactly
+one bounded solution;
+\item[(ii)] with a single lag of two quarters, $S$ has the roots $-0.6170$, $0.7494$ and $2.3577$, and
+there is no bounded solution;
+\item[(iii)] with equal weights on lags one and three, which has the same average age of two quarters, $S$
+has one root in the unit disk ($0.7468$), a real root $2.0285$ and a complex pair of modulus $1.1998$, and
+there is exactly one bounded solution;
+\item[(iv)] with equal weights on the last four quarters, $S$ has the two roots $-0.9272$ and $0.7548$ in
+the unit disk and three roots outside, and there is no bounded solution.
+\end{enumerate}
+The corresponding statements hold for the nonlinear economy near the steady state.
+\end{proposition}
+\begin{proof}
+The roots are isolated in exact arithmetic (Appendix~\ref{app:replication}); none is on the unit circle.
+Cases (i) and (iii) are Lemma~\ref{lem:factor}(a). In cases (ii) and (iv) the two roots in the disk are
+real, of opposite signs and of modulus below one, so $\rho_1+\rho_2<1<1+1/R$ and the condition
+\eqref{eq:defect} fails; Lemma~\ref{lem:factor}(b) gives the conclusion. Lemma~\ref{lem:nonlinear} gives
+the nonlinear statements.
+\end{proof}
+A rule of thumb such as ``use whatever nominal GDP figure is already published'' is therefore not safe in
+this economy. Only the listed cases are covered. No statistical GDP series is assumed to implement such an
+auction rule.
+
+\paragraph{The fiscal source matters.} The failure in Theorem~\ref{thm:window} is a statement about a
+target innovation at fixed purchases. It is not a statement that no policy can accompany the rule. Let
+workers pay a share $0<\omega<1$ of taxes, and let the government move purchases together with issuance,
+\[
+ (1-\omega)(G_t-G^*)=\omega\big\{R(B_{t-1}-A)-(B_t-A)\big\},\qquad B_t=Ae^{u_t}.
+\]
+At constant prices both denominators produce this issue, the budget implies that the savers' consumption
+does not move, and the Euler equation and the interest-rate rule hold at the steady rates. The workers
+absorb the change. This is an exact equilibrium for small shocks. It is a control on the interpretation of
+the theorem, not a recommendation.
+
+\paragraph{Indexed principal.} Suppose a share $\iota\in[0,1]$ of the principal of the bill is indexed to
+inflation between issue and repayment, and the same savers price it. The contracted rate falls by
+$\iota F\pi$ and the real payment at $t$ gains $\iota\,\N\pi$, so taxes gain $RA\iota\,\N\pi$ and the
+operator of \eqref{eq:tank} becomes $\T+aR\iota\,\N$. Only the news term changes; the roots of $S$ do not.
+For the market rule on current output with $a>a_M$ and $aR\neq1$, the argument of Lemma~\ref{lem:factor}(b)
+now gives two conditions on the news $\N\pi$, and they are compatible exactly when
+\[
+ 1+\frac1a-(1-\iota)\frac R\phi=0,
+\]
+which is impossible because $\phi>R$. So there is no bounded solution for any indexed share, full
+indexation included. For the market rule on last quarter's nominal GDP with $a<a_N$, the operator
+$\T+aR\iota\,\N$ is invertible exactly when $S(0)\neq aR\iota\rho$, where $\rho\in(0,1)$ is the root of $S$
+in the disk; since $S(0)<0$ this always holds. The comparison of the two denominators is therefore
+unchanged by indexation of the principal. This paragraph is about market rules with a nominal reference
+rate; it does not cover face rules on indexed debt.
+
+\section{The published two-asset model}\label{sec:abrs}
+The analytical examples are built to isolate a mechanism. We ask whether the dating of GDP produces a
+comparable contrast in the two-asset heterogeneous-agent model that Auclert, Bard\'oczy, Rognlie and
+Straub~\cite{abrs} distribute with their sequence-space Jacobian package (version 1.0.0). The household,
+production, investment, price-setting, wage-setting, portfolio and monetary blocks are those of the package.
+Two blocks are changed. The fiscal block, which in the package holds public debt constant, is replaced by
+the flow budget \eqref{eq:budget}, financed by the proportional tax on labour income of the package. The
+block that fixes the equity share of the illiquid fund is replaced by a clearing condition, so that the
+fund holds all equity and the public debt that is not held in liquid accounts. The issuance rule is a hard
+rule on nominal GDP, in the market and in the face form. It is a controlled treatment, not a claim about
+how treasuries run auctions. In the steady state output is one, public debt is 2.8 (70 percent of annual
+output), purchases are 0.2, the real rate is 1.25 percent a quarter and the coefficient of the
+interest-rate rule is 1.5. The household problem is solved with 3 income states and 50, 70 and 50 grid
+points for liquid assets, illiquid assets and capital.
+
+The experiment compares two rules that are both known before today's prices: last quarter's nominal GDP,
+and the average nominal GDP of the last four quarters, which excludes the current quarter. In the endowment
+economy these two can differ in kind (Proposition~\ref{prop:vintage}). The shock is to government
+purchases, the same physical path under every rule, and there is no separate target innovation. The date-0
+state and all other parameters are the same.
+
+We solve the finite-horizon system in two ways: by treating the extra issuance as an input and closing the
+feedback loop, and by writing the rule directly into the model. The two linear solutions differ by less
+than $3\times10^{-9}$ at horizons of 80 and 320 quarters. At horizons of 80, 160, 320 and 640 quarters all
+four systems are solvable. At 640 quarters the smallest singular value of the feedback matrix is $0.615$
+and $0.490$ for the latest quarter under the market and the face rule, and $0.377$ and $0.304$ for the
+four-quarter average. The goods-market residual of the linear solutions is at most $1.8\times10^{-5}$ per
+unit of the shock. These are finite-horizon checks. They are not an existence theorem for the stochastic
+economy, and Appendix~\ref{app:terminal} shows why a finite horizon with a terminal condition cannot be one.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Two-asset model, nonlinear paths: impact response of inflation to a purchases shock}\label{tab:abrs}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Latest quarter} & \multicolumn{2}{c}{Four-quarter average}\\
+Path of purchases & market & face & market & face \\
+\midrule
+0.1\% of output, one quarter & 0.964 & 0.936 & 0.887 & 0.853 \\
+1\% of output, one quarter & 7.388 & 7.198 & 9.060 & 8.681 \\
+0.1\% of output, decay 0.8 & 2.258 & 2.369 & 2.578 & 2.615 \\
+1\% of output, decay 0.8 & 26.214 & 27.353 & 30.364 & 30.083 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.86\textwidth}\footnotesize
+\emph{Note:} Basis points of quarterly inflation at the date of the shock. Perfect-foresight paths over 80
+quarters. The residuals of the issuance rule, the budget, the tax identity, the equilibrium targets and
+goods-market clearing are below $3.4\times10^{-8}$ on every path.
+\end{minipage}
+\end{table}
+
+Both rules convert pounds into goods in the same way at the date of the shock. The differences in
+Table~\ref{tab:abrs} come from how each rule responds afterwards and from the feedback through households
+and the budget. The ranking of the two rules changes with the size of the shock, and the ranking of the
+market and the face rule changes with its persistence. We find no switch between a solvable and an
+unsolvable system, and no ranking of inflation responses that holds across shocks.
+
+\paragraph{A temporary plan in pounds.} A separate experiment makes the same distinction. Suppose the
+Treasury announces proceeds in pounds for the first $K$ quarters and follows the rule on last quarter's
+nominal GDP afterwards. For $K=1$ this is the rule itself, since last quarter's nominal GDP is already
+known. For $K\ge2$ it is not, because later GDP would have changed the rule's target. If the baseline
+linear system is solvable, the modification is a feedback problem of finite rank: with $S_K$ the response of
+the affected variables to $K$ additions to proceeds and $C_K$ the change of the rule on those dates, there
+is one solution for every source exactly when $I_K-C_KS_K$ is non-singular. The solution computed this way
+agrees with the solution of the full finite system to within $9\times10^{-12}$ at a horizon of 160 quarters.
+Longer announcements can make the system badly conditioned and reverse the impact response of inflation:
+under the market rule the smallest singular value of the full system falls from $0.616$ at $K\le4$ to
+$0.415$ at $K=8$ and $0.0014$ at $K=13$, where the computed linear response is large and of the opposite
+sign. This is a statement about finite systems. It is not a result on instability at an infinite horizon.
+
+\section{Which institutional rule does the experiment describe?}\label{sec:inst}
+The United Kingdom gives a useful distinction. In the remit revision of 28 October 2026, the net financing
+requirement of the Debt Management Office for 2026--27 rose from \pounds251.2 billion to \pounds258.6
+billion, as the central government net cash requirement and smaller financing items changed; planned gilt
+sales rose from \pounds246.2 to \pounds250.6 billion and the net contribution of Treasury bills from
+\pounds5.0 to \pounds8.0 billion~\cite{dmo}. In the forecast of the Office for Budget Responsibility of the
+same day, the margin against the supplementary target that public sector net financial liabilities fall as
+a share of GDP in 2029--30 is \pounds24.4 billion, the same as in its forecast of November 2025~\cite{obr}.
+The two objects differ. The first is a financing plan in cash for the current year. The second is a test on
+a forecast ratio. Neither is an auction formula in nominal GDP. In the European Union, Maastricht debt is
+consolidated gross debt at face value divided by GDP at current market prices~\cite{eurostat}. Under
+Regulation (EU) 2024/1263 each member state's medium-term plan sets a path for net expenditure, which for
+states with debt above 60 percent of GDP or a deficit above 3 percent must be consistent with a reference
+trajectory from the Commission~\cite{eu}. This is a planning rule over several years, not a target for each
+auction. The same price-conversion terms can arise from different policies. An empirical application would
+need the operative issuance rule and the vintage of the data it uses, not the convention of a headline debt
+ratio.
+
+\section{Conclusion}
+The date of the price level attached to an actual financing mandate can decide whether a bounded
+equilibrium exists in a two-household model. The result depends on the weights on the GDP vintages, on the
+source of the fiscal shock and, with sticky prices, on the share of hand-to-mouth households. In the
+published two-asset model the comparable change of rule alters the responses but does not produce a switch
+in finite-horizon solvability. An application should begin with what the debt office is committed to raise,
+how often that commitment changes, and whose disposable income bears the adjustment.
+
+\section{How this work was carried out}\label{sec:ai}
+
+This work was carried out by the author with the use of two AI systems, Astra~6.2 (OpenAI) and Claude
+Fable~5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step
+guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and
+set the standards of verification. Under that direction the AI systems were used to derive and check the
+proofs, to write the programs, to run the computations and to draft the text. The author is responsible for
+the content and for any errors. The results have not yet been peer reviewed.
+
+Status of the claims. The statements and proofs of Sections~\ref{sec:rules} to~\ref{sec:vintage} and of
+the appendices were derived again by hand in a separate AI-assisted reading. It found no error in a
+statement or in a proof of the first draft. Two reported numbers of the two-asset computations were
+corrected, and the description of the rules of the United Kingdom and of the European Union was corrected
+against the primary documents. The reading reorganized the proofs around Lemmas~\ref{lem:factor}
+and~\ref{lem:nonlinear}, replaced the sign argument for indexed principal by the closed-form condition of
+Section~\ref{sec:vintage}, and added two things that the first draft did not have:
+Remark~\ref{rem:inverted}, which attributes the multiplicity at ordinary stickiness to the inverted region,
+and the computations for a 30 percent worker share in Section~\ref{sec:share}. These two additions were
+checked by two methods, a count of roots and a recursion in exact arithmetic, but they have had no reading
+beyond that. A program written independently of the programs of the first draft tests every analytical
+statement from the model equations, in exact rational arithmetic; all its checks pass
+(Appendix~\ref{app:replication}). The Python programs of the first draft were run again and their checks pass.
+A short program in JavaScript was not run again; its saved output is in the repository and its checks are
+repeated in the independent program. The two-asset computations were run again and agree with the saved
+outputs to a relative difference of $3\times10^{-7}$, apart from residuals at the level of rounding error
+and one path with a plan of 16 quarters in pounds, on which the nonlinear solver took a different number of
+steps; that path is not used in the paper. The literature was searched again and each reference was checked
+against the record of its publisher or registry.
+
+Five limits should be kept in mind. First, the analytical results are local: they concern bounded
+equilibria near a steady state, driven by one fiscal innovation, and nothing is claimed at the thresholds.
+Second, the examples are constructed to show a mechanism; no country is calibrated and no data are used.
+Third, the passage from the linear to the nonlinear model is Lemma~\ref{lem:nonlinear} together with the
+smoothness of the equilibrium map on the space of bounded processes, which is asserted and not proved in
+detail. Fourth, the entries of Table~\ref{tab:share} for a 30 percent worker share are computations at the
+listed parameter values, not a theorem. Fifth, the two-asset results are finite-horizon computations in one
+published model with one alternative fiscal block; they are not a theorem on existence or uniqueness, and
+no actual debt office follows the hard rules studied here.
+
+\appendix
+\section{Ordinary price adjustment with a 90 percent worker share}\label{app:sticky}
+This appendix proves Proposition~\ref{prop:sticky}. Write $J=(F-I)[\kappa_yI+a(RL-I)H]$, so that
+$E_\varsigma=-\varsigma J(I-\beta F)$. With $FL=I$,
+\begin{align*}
+ J&=(\kappa_y-a)F+\big(a(1+R)-\kappa_y\big)I-aRL &&(H=I),\\
+ J&=\kappa_yF-(\kappa_y+a)I+a(R+1)L-aRL^2 &&(H=L).
+\end{align*}
+Let $j_{-1}$ and $j_{-2}$ be the coefficients of $L$ and $L^2$ in $J$; $j_{-2}=0$ when $H=I$. In the
+product $J(I-\beta F)$ the terms $LF=I-\N$ and $L^2F=L-L\N$ appear, so
+\[
+ \T+E_\varsigma=F^2\widetilde S(L)-\varsigma\beta\big(j_{-1}+j_{-2}L\big)\N ,
+\]
+where $F^2\widetilde S(L)$ collects the terms that are a power of $F$ or a power of $L$. The polynomial
+$\widetilde S$ has degree three when $H=I$ and four when $H=L$, and each of its coefficients is affine in
+$\varsigma$. Its roots in the lead variable $z=1/x$ are enclosed in Table~\ref{tab:brackets}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Enclosures of the roots in the lead variable $z$, for every $\varsigma\in[1,4]$}
+\label{tab:brackets}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rule & Roots inside the unit circle & Root outside\\
+\midrule
+Current output, market & $(0.08,0.45)$, $(0.48,0.90)$ & $(1.07,1.20)$\\
+Current output, face & $(0.07,0.16)$, $(0.59,0.93)$ & $(1.07,1.20)$\\
+Last quarter's nominal GDP, both rules & $(-0.55,-0.30)$, $(0.20,0.43)$, $(0.53,0.94)$ & $(1.05,1.22)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The enclosures hold on the whole interval: at each end point of each bracket the polynomial has the same
+sign at $\varsigma=1$ and at $\varsigma=4$, hence for all $\varsigma$ between, because its value at a fixed
+point is affine in $\varsigma$; the signs at the two ends of a bracket differ; and the number of brackets
+equals the degree. The signs are computed in exact rational arithmetic.
+
+So $\widetilde S$ has exactly one root $\rho=1/z$ in the open unit disk, the reciprocal of the root outside,
+and no root on the circle. Write $\widetilde S(x)=E(x)(x-\rho)$. As in Lemma~\ref{lem:factor},
+$F^2\widetilde S(L)=(I-\rho F)FE(L)$, with $E(L)$ invertible. Let $w$ be any bounded process in the range
+of $\N$ and look for a solution with $\N\pi=w$. The equation becomes
+\[
+ FE(L)\pi=h_w,\qquad h_w=(I-\rho F)^{-1}\big(g+\varsigma\beta(j_{-1}+j_{-2}L)w\big),
+\]
+that is $E(L)\pi=Lh_w+\N E(L)\pi=Lh_w+E(0)w$, because $\N L=0$. Hence
+$\pi=E(L)^{-1}\big(Lh_w+E(0)w\big)$, and this process does satisfy $\N\pi=w$. For every $w$ there is exactly
+one solution. The map that takes $\pi$ to the pair of the residual of the equation and $\N\pi$ is therefore
+invertible, and the implicit function theorem gives, for the nonlinear economy and small shocks, one
+equilibrium near the steady state for each small $w$. \qed
+
+\section{A terminal condition can hide the absence of a bounded solution}\label{app:terminal}
+Finite-horizon computations usually impose a terminal condition. This appendix shows, in the endowment
+economy at $a=0.8$, $R=1.01$, $\phi=1.5$, that the impact response computed in this way converges as the
+horizon grows whether or not a bounded solution exists.
+
+Consider the perfect-foresight path after one unanticipated unit innovation at date 0, with $\pi_{-1}=0$,
+solved for $t=0,\dots,T-1$ under the terminal condition $\pi_T=0$. By \eqref{eq:tank} the path satisfies
+$c_1\pi_{t+1}+c_0\pi_t+c_{-1}\pi_{t-1}=f_t$, where $c_1,c_0,c_{-1}$ are the coefficients of $F$, $I$ and $L$
+in $\T$ and only $f_0=a(R+1)$ and $f_1=-aR$ are non-zero. Let $r$ and $s$ be the roots of
+$c_1z^2+c_0z+c_{-1}$, with $|r|<|s|$. For $t\ge1$ the path is $pr^t+qs^t$. The first two equations give
+$\pi_0=p+q+f_1/c_{-1}$ and $p/r+q/s=K$ with $K=(c_0f_1/c_{-1}-f_0)/c_{-1}$, and the terminal condition gives
+\[
+ q=-p\,(r/s)^T,\qquad p=\frac{K}{1/r-(r/s)^T/s}.
+\]
+As $T$ grows, the impact response converges to $Kr+f_1/c_{-1}$ whether or not $|r|<1$. But the last value
+before the end is $pr^{T-1}(1-r/s)$, which grows without bound when $|r|>1$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Finite-horizon paths with a terminal condition, $a=0.8$}\label{tab:terminal}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Current output, market} & \multicolumn{2}{c}{Last quarter's nominal GDP, market}\\
+$T$ & $\pi_0$ & $\max_{t<T}|\pi_t|$ & $\pi_0$ & $\max_{t<T}|\pi_t|$\\
+\midrule
+10 & $-2.22765$ & $81.4$ & $0.74464$ & $0.80427$\\
+20 & $-2.22772$ & $4.69\times10^3$ & $0.74464$ & $0.80427$\\
+40 & $-2.22772$ & $1.56\times10^7$ & $0.74464$ & $0.80427$\\
+80 & $-2.22772$ & $1.73\times10^{14}$ & $0.74464$ & $0.80427$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the rule on current output $r=1.5$ and $s=-4.20833$; for the rule on last quarter's nominal GDP
+$r=-0.29303$ and $s=1.38981$. In the second case the finite paths converge to the bounded solution of
+Theorem~\ref{thm:window}. In the first case no bounded solution exists, yet the impact response settles at
+$-2.22772$. A check of impact responses across horizons would not reveal the difference; the size of the
+path would. The numbers are derivatives with respect to the innovation, for a unit innovation, and the
+large entries are not predictions of inflation. The remark applies to this example. It does not classify
+any other model.
+
+\section{Replication}\label{app:replication}
+The repository \url{https://github.com/tatashbar/gdp-denominator-sovereign-financing} holds the programs and
+their saved outputs.
+
+\emph{Independent checks.} The program \texttt{independent\_checks.py} was written from the model equations
+and not from the operator formulas of the paper. It writes every variable as a moving average of the
+innovation, which turns the equilibrium conditions into a recursion for the inflation coefficients with one
+or two free starting values, and it runs the recursion in exact rational arithmetic for 300 to 500 steps. A
+bounded solution exists when the free values can be chosen so that late coefficients vanish and the
+coefficients after them stay small; there are many when a free direction decays by itself. It tests
+Theorem~\ref{thm:window} at seven values of $a$, the identities of its proof, Proposition~\ref{prop:passive}
+at eight parameter points, the four cases of Proposition~\ref{prop:vintage} with exact counts of real
+roots, the indexed-principal paragraph at five shares, Propositions~\ref{prop:flex}
+and~\ref{prop:sticky} with the bounds and the brackets of Table~\ref{tab:brackets},
+Remark~\ref{rem:inverted}, the entries of Table~\ref{tab:share}, Table~\ref{tab:terminal} by exact solution
+of the finite systems, and the coordinated-purchases example.
+
+\emph{Programs of the first draft} (folder \texttt{code/analytical}).
+\texttt{verify\_sticky\_intervals.py} certifies the signs behind Table~\ref{tab:brackets};
+\texttt{check\_vintage\_roots.py} isolates the roots of Proposition~\ref{prop:vintage};
+\texttt{averaged\_denominator.py} lists the roots for averages of up to twelve quarters at four values of
+$a$; \texttt{verify\_terminal\_artifact.py} gives Table~\ref{tab:terminal};
+\texttt{check\_principal\_indexation.py} checks the signs for indexed principal;
+\texttt{verify\_tank\_core.js} checks Theorem~\ref{thm:window}, the bounds of Proposition~\ref{prop:flex}
+and the examples of Proposition~\ref{prop:passive}.
+
+\emph{Two-asset model} (folder \texttt{code/abrs}). \texttt{physical\_abrs.py} holds the changed fiscal
+and fund blocks; \texttt{denominator\_abrs.py} gives the horizons, the singular values and
+Table~\ref{tab:abrs}; \texttt{cash\_announcement.py} and \texttt{cash\_paths\_nonlinear.py} give the
+experiment with a temporary plan in pounds. They need the package \texttt{sequence-jacobian} 1.0.0.
+
+\begin{thebibliography}{99}
+\bibitem{alw} G.-M. Angeletos, C. Lian and C. K. Wolf, Deficits and inflation: HANK meets FTPL, NBER
+Working Paper 33102, 2024, revised 2026. \url{https://doi.org/10.3386/w33102}
+\bibitem{abrs} A. Auclert, B. Bard\'oczy, M. Rognlie and L. Straub, Using the sequence-space Jacobian to
+solve and estimate heterogeneous-agent models, \emph{Econometrica} 89 (2021), 2375--2408.
+\url{https://doi.org/10.3982/ECTA17434}
+\bibitem{bm} F. Bianchi and L. Melosi, Escaping the Great Recession, \emph{American Economic Review} 107
+(2017), 1030--1058. \url{https://doi.org/10.1257/aer.20160186}
+\bibitem{bilbiie} F. O. Bilbiie, Limited asset markets participation, monetary policy and (inverted)
+aggregate demand logic, \emph{Journal of Economic Theory} 140 (2008), 162--196.
+\url{https://doi.org/10.1016/j.jet.2007.07.008}
+\bibitem{bk} O. J. Blanchard and C. M. Kahn, The solution of linear difference models under rational
+expectations, \emph{Econometrica} 48 (1980), 1305--1311. \url{https://doi.org/10.2307/1912186}
+\bibitem{drp} S. Dupraz and A. Rogantini Picco, Fiscal requirements for price stability when households are
+not Ricardian, ECB Working Paper 3038, 2025.
+\bibitem{eu} European Union, Regulation (EU) 2024/1263 of the European Parliament and of the Council of 29
+April 2024 on the effective coordination of economic policies and on multilateral budgetary surveillance,
+\emph{Official Journal} L, 30 April 2024. \url{http://data.europa.eu/eli/reg/2024/1263/oj}
+\bibitem{eurostat} Eurostat, Structure of government debt (gov\_10dd\_sgd), reference metadata.
+\url{https://ec.europa.eu/eurostat/cache/metadata/en/gov_10dd_sgd_esms.htm}
+\bibitem{ferrero} A. Ferrero, The advantage of flexible targeting rules, Federal Reserve Bank of New York
+Staff Report 339, 2008.
+\bibitem{glv} J. Gal\'i, J. D. L\'opez-Salido and J. Vall\'es, Rule-of-thumb consumers and the design of
+interest rate rules, \emph{Journal of Money, Credit and Banking} 36 (2004), 739--763.
+\url{https://doi.org/10.1353/mcb.2004.0064}
+\bibitem{kmv} G. Kaplan, B. Moll and G. L. Violante, Monetary policy according to HANK, \emph{American
+Economic Review} 108 (2018), 697--743. \url{https://doi.org/10.1257/aer.20160042}
+\bibitem{leeper} E. M. Leeper, Equilibria under `active' and `passive' monetary and fiscal policies,
+\emph{Journal of Monetary Economics} 27 (1991), 129--147. \url{https://doi.org/10.1016/0304-3932(91)90007-B}
+\bibitem{lvt} C. Leith and L. von Thadden, Monetary and fiscal policy interactions in a New Keynesian model
+with capital accumulation and non-Ricardian consumers, \emph{Journal of Economic Theory} 140 (2008),
+279--313. \url{https://doi.org/10.1016/j.jet.2007.07.005}
+\bibitem{obr} Office for Budget Responsibility, \emph{Economic and fiscal outlook -- October 2026},
+28 October 2026, Table 7.1.
+\url{https://www.gov.uk/government/publications/october-2026-economic-and-fiscal-outlook}
+\bibitem{rr} L. Rachel and M. O. Ravn, Brothers in arms: monetary-fiscal interactions without Ricardian
+equivalence, CEPR Discussion Paper 20445, 2025.
+\bibitem{reicher} C. A. Reicher, Fiscal targeting rules and macroeconomic stability under distortionary
+taxation, Kiel Working Paper 1968, 2014.
+\bibitem{rossi} R. Rossi, Designing monetary and fiscal policy rules in a New Keynesian model with
+rule-of-thumb consumers, \emph{Macroeconomic Dynamics} 18 (2014), 395--417.
+\bibitem{rotemberg} J. J. Rotemberg, Sticky prices in the United States, \emph{Journal of Political Economy}
+90 (1982), 1187--1211. \url{https://doi.org/10.1086/261117}
+\bibitem{sgu} S. Schmitt-Groh\'e and M. Uribe, Balanced-budget rules, distortionary taxes, and aggregate
+instability, \emph{Journal of Political Economy} 105 (1997), 976--1000. \url{https://doi.org/10.1086/262101}
+\bibitem{dmo} UK Debt Management Office, \emph{Revision to the DMO Financing Remit 2026--27: Budget 2026},
+28 October 2026, Annex C. \url{https://www.dmo.gov.uk/media/kqpmscb0/sa281026.pdf}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,104 @@
+== 1. Theorem 1: the four rules in the endowment economy (a = A kappa, A = 0.16)
+PASS  thresholds 0.49505 and 2.42718
+PASS  a = 1/5: current market unique, current face unique, lagged nominal market unique, lagged nominal face unique
+PASS  a = 2/5: current market unique, current face unique, lagged nominal market unique, lagged nominal face unique
+PASS  a = 3/5: current market none, current face unique, lagged nominal market unique, lagged nominal face unique
+PASS  a = 4/5: current market none, current face unique, lagged nominal market unique, lagged nominal face unique
+PASS  a = 2: current market none, current face unique, lagged nominal market unique, lagged nominal face unique
+PASS  a = 14/5: current market none, current face unique, lagged nominal market none, lagged nominal face unique
+PASS  a = 4: current market none, current face unique, lagged nominal market none, lagged nominal face unique
+== 2. Symbolic identities of the proof of Theorem 1 (P(z) = z^2 S(1/z), the polynomial in the lead variable)
+PASS  current market: P = (z - phi)((aR - 1)z - aR)
+PASS  lagged nominal market: P(1) = phi - 1
+PASS  lagged nominal market: P(-1) = -(phi + 1) + 2a(R phi - 1)
+PASS  lagged nominal face: P(1) = phi - 1 and P(0) = -aR
+PASS  a_N < 1/(R - 1) is equivalent to phi > 1
+PASS  defect above a_M: 1 - R/phi + 1/a
+== 3. Proposition 1, a tax rule that responds to inherited debt: tau = psi l + zeta u
+PASS  psi = 4/5, a = 4/5: s = 0.2020, x = 0.6464, (1+s)/2 = 0.6010 -> none
+PASS  psi = 1/5, a = 4/5: s = 0.8080, x = 0.1616, (1+s)/2 = 0.9040 -> unique
+PASS  psi = 4/5, a = 1/10: s = 0.2020, x = 0.0808, (1+s)/2 = 0.6010 -> unique
+PASS  psi = 1/2, a = 1: s = 0.5050, x = 0.5050, (1+s)/2 = 0.7525 -> unique
+PASS  psi = 1/2, a = 3/2: s = 0.5050, x = 0.7575, (1+s)/2 = 0.7525 -> none
+PASS  psi = 3/10, a = 3: s = 0.7070, x = 0.9090, (1+s)/2 = 0.8535 -> none
+PASS  psi = 9/10, a = 1/2: s = 0.1010, x = 0.4545, (1+s)/2 = 0.5505 -> unique
+PASS  psi = 9/10, a = 7/10: s = 0.1010, x = 0.6363, (1+s)/2 = 0.5505 -> none
+PASS  example of the text: s = 0.202, x = 0.6464, bound 0.601
+== 4. Proposition 4: weights on GDP vintages (R = 1.01, phi = 1.5, a = 0.9)
+   latest quarter: roots 0.7254, -3.0059
+PASS  latest quarter: 1 root(s) inside the unit disk, none on the circle; recursion says unique
+PASS     exact: real roots in (-1, 1): 1
+   single lag of two quarters: roots -0.6170, 0.7494, 2.3577
+PASS  single lag of two quarters: 2 root(s) inside the unit disk, none on the circle; recursion says none
+PASS     exact: real roots in (-1, 1): 2
+   equal weights on lags one and three: roots 0.7468, -0.8926-0.8017i, -0.8926+0.8017i, 2.0285
+PASS  equal weights on lags one and three: 1 root(s) inside the unit disk, none on the circle; recursion says unique
+PASS     exact: real roots in (-1, 1): 1
+   four-quarter average: roots 0.7548, -0.9272, 1.7583, -0.7979-1.7050i, -0.7979+1.7050i
+PASS  four-quarter average: 2 root(s) inside the unit disk, none on the circle; recursion says none
+PASS     exact: real roots in (-1, 1): 2
+PASS  lag two and lags one-and-three have the same mean age 2
+PASS  weight on odd lags q(-1): 0 for lag two, 1 for lags one and three, 1/2 for the four-quarter average
+== 5. Indexed principal (a = 0.8)
+PASS  indexed share 0: current market none, latest nominal market unique
+PASS  indexed share 1/4: current market none, latest nominal market unique
+PASS  indexed share 1/2: current market none, latest nominal market unique
+PASS  indexed share 3/4: current market none, latest nominal market unique
+PASS  indexed share 1: current market none, latest nominal market unique
+== 6. Propositions 2 and 3: sticky prices and endogenous output
+PASS  kappa_y = -8.4024, kappa_tau = 5.4054, a = 0.8648649
+PASS  steady taxes: workers 0.045, total 0.1016
+PASS  sigma = 1/4000, current market: none
+PASS  sigma = 1/4000, current face: unique
+PASS  sigma = 1/4000, lagged nominal market: unique
+PASS  sigma = 1/4000, lagged nominal face: unique
+PASS  sigma = 1: all four rules have many bounded solutions (many, many, many, many)
+PASS  sigma = 2: all four rules have many bounded solutions (many, many, many, many)
+PASS  sigma = 4: all four rules have many bounded solutions (many, many, many, many)
+PASS  current market: degree 3, one root in each bracket for all sigma in [1, 4] (coefficients affine in sigma: True)
+PASS  current face: degree 3, one root in each bracket for all sigma in [1, 4] (coefficients affine in sigma: True)
+PASS  lagged nominal market: degree 4, one root in each bracket for all sigma in [1, 4] (coefficients affine in sigma: True)
+PASS  lagged nominal face: degree 4, one root in each bracket for all sigma in [1, 4] (coefficients affine in sigma: True)
+PASS  norm of the perturbation below 0.01010 (0.010091)
+PASS  inverse bounds 3.871, 2.001, 2.001 (3.8710, 2.0000, 2.0000) and each times the perturbation is below one
+PASS  current market: left inverse 2.6773 < 2.678, defect 0.9788 > 0.978, solution bound 7.187 < 7.20, perturbation 0.3883 < 0.390
+== 7. Remark 1: the same economy without public debt (the inverted region)
+   sigma = 1/4000: -sigma kappa_y = 0.0021, unique
+PASS     no debt, sigma = 1/4000: unique (threshold 0.6281)
+   sigma = 1/10: -sigma kappa_y = 0.8402, many
+PASS     no debt, sigma = 1/10: many (threshold 0.6281)
+   sigma = 1/5: -sigma kappa_y = 1.6805, many
+PASS     no debt, sigma = 1/5: many (threshold 0.6281)
+   sigma = 1: -sigma kappa_y = 8.4024, many
+PASS     no debt, sigma = 1: many (threshold 0.6281)
+   sigma = 4: -sigma kappa_y = 33.6096, many
+PASS     no debt, sigma = 4: many (threshold 0.6281)
+PASS  kappa_y is negative exactly when the worker share exceeds 0.5125
+== 8. Table 1: a worker share of 0.3 (kappa_y positive)
+PASS  worker share 0.3: kappa_y = 0.6581 > 0, kappa_tau = 0.7722
+PASS     proceeds 28/25 of quarterly output: a = 0.8649, steady taxes workers 0.0150, savers 0.0962
+PASS     proceeds 28/25, sigma = 1/4000: current market none, current face unique, lagged nominal market unique, lagged nominal face unique
+PASS     proceeds 28/25, sigma = 1: current market none, current face none, lagged nominal market unique, lagged nominal face unique
+PASS     proceeds 28/25, sigma = 2: current market none, current face none, lagged nominal market unique, lagged nominal face unique
+PASS     proceeds 28/25, sigma = 4: current market none, current face none, lagged nominal market unique, lagged nominal face unique
+PASS     proceeds 12/5 of quarterly output: a = 1.8533, steady taxes workers 0.0150, savers 0.1090
+PASS     proceeds 12/5, sigma = 1/4000: current market none, current face unique, lagged nominal market unique, lagged nominal face unique
+PASS     proceeds 12/5, sigma = 1: current market none, current face none, lagged nominal market unique, lagged nominal face unique
+PASS     proceeds 12/5, sigma = 2: current market none, current face none, lagged nominal market unique, lagged nominal face unique
+PASS     proceeds 12/5, sigma = 4: current market none, current face none, lagged nominal market unique, lagged nominal face unique
+PASS     no debt, worker share 0.3, sigma = 1 and 4: unique, unique
+== 9. Appendix B: terminal condition (a = 0.8)
+PASS  alpha = 0, T = 10: impact -2.22765, largest value 81.402
+PASS  alpha = 0, T = 20: impact -2.22772, largest value 4694.1
+PASS  alpha = 0, T = 40: impact -2.22772, largest value 1.5609e+07
+PASS  alpha = 0, T = 80: impact -2.22772, largest value 1.7259e+14
+PASS  alpha = 1, T = 10: impact 0.74464, largest value 0.80427
+PASS  alpha = 1, T = 20: impact 0.74464, largest value 0.80427
+PASS  alpha = 1, T = 40: impact 0.74464, largest value 0.80427
+PASS  alpha = 1, T = 80: impact 0.74464, largest value 0.80427
+PASS  roots 1.5 and -4.20833; -0.29303 and 1.38981
+PASS  the bounded solution of the lagged nominal market rule has impact 0.74464 and largest value 0.80427
+== 10. Coordinated purchases: saver consumption does not move (nonlinear, exact)
+PASS  largest change of saver consumption over 200 random dates: 0
+
+ALL PASSED

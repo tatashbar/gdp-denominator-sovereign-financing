@@ -1,0 +1,52 @@
+{
+  "title": "When the GDP denominator changes sovereign financing: a causal solvability result in a two-household economy",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>Does changing the date of GDP in a sovereign financing rule change the equilibrium, or only the reported ratio? If the rule fixes the amount that is actually raised at auction, the date matters. We study a two-household economy with hand-to-mouth workers, an active interest-rate rule and one-period nominal bills. A rule that fixes real proceeds as a share of current output has no bounded equilibrium near the steady state once a fiscal-redistribution parameter exceeds 1/(2R); the same rule written on last quarter's nominal GDP has a unique one up to a strictly larger threshold. This is not the usual distinction between active and passive fiscal policy: a tax rule that stabilizes debt at fixed prices can still fail. An average of older nominal GDP levels can reverse the result, so the weights on the vintages matter and not their average age. With sticky prices the contrast holds when prices are nearly flexible. At ordinary stickiness it holds in computed examples with a 30 percent share of hand-to-mouth households; with a 90 percent share every rule gives many equilibria, for a reason that does not depend on public debt. In the published two-asset model of Auclert, Bardóczy, Rognlie and Straub we find no switch in finite-horizon solvability, and the ranking of inflation responses varies with the shock. The result concerns the timing of an operating cash rule. It is not a recommendation to change an official debt statistic.</p><p><strong>Status.</strong> The statements and proofs were derived again by hand in a separate AI-assisted reading, which found no error in a statement or in a proof of the first draft. Two reported numbers of the two-asset computations were corrected, and the description of the rules of the United Kingdom and of the European Union was corrected against the primary documents. A program written independently of the programs of the first draft tests every analytical statement from the model equations in exact rational arithmetic; all its checks pass. The Python programs of the first draft were run again and their checks pass; a short JavaScript program was not run again, and its checks are repeated in the independent program. The two-asset computations were run again and agree with the saved outputs. The literature was searched again and each reference was checked against the record of its publisher or registry. Limits: the analytical results are local, for bounded equilibria near a steady state driven by one fiscal innovation, and nothing is claimed at the thresholds; every example is constructed, no country is calibrated and no data are used; the passage from the linear to the nonlinear model rests on a lemma and on the smoothness of the equilibrium map, which is asserted and not proved in detail; the results for a 30 percent share of hand-to-mouth households are computations at listed parameter values, not a theorem, and they and the remark on the inverted aggregate-demand region are additions of this version that have had no further reading; the two-asset results are finite-horizon computations in one published model with one alternative fiscal block, not a theorem on existence or uniqueness; no actual debt office follows the hard rules studied here.</p><p><strong>How this work was carried out.</strong> This work was carried out by the author with the use of two AI systems, Astra 6.2 (OpenAI) and Claude Fable 5.2 (Anthropic), inside his own AI modeling tool, Economic Modeling Studio (\"The Studio\"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "fiscal rules",
+    "GDP vintages",
+    "debt issuance",
+    "determinacy",
+    "hand-to-mouth households",
+    "monetary-fiscal interaction",
+    "sovereign debt"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.3982/ECTA17434",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2007.07.008",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0304-3932(91)90007-B",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.2307/1912186",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jet.2007.07.005",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}
