@@ -67,7 +67,7 @@ price level rises. The paper works out when this decides whether a bounded equil
   map, which is asserted and not proved in detail.
 - The entries of Table 1 for a 30 percent worker share are computations at the listed parameter values, not a
   theorem. The remark on the inverted region and these computations are additions of this version; they were
-  checked by two methods but have had no further reading.
+  checked by two methods but have not been checked beyond that.
 - The two-asset results are finite-horizon computations in one published model with one alternative fiscal
   block. They are not a theorem on existence or uniqueness.
 - No actual debt office follows the hard rules studied here. The result is not a recommendation to change an

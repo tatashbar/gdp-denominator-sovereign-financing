@@ -111,7 +111,7 @@ rules that give determinacy depend on the share of such consumers. On the form o
 finds that a rule that targets the ratio of debt to GDP can be destabilizing where a rule that targets the
 level of debt is not, Ferrero~\cite{ferrero} that the exact definition of a strict debt target changes
 determinacy, and Schmitt-Groh\'e and Uribe~\cite{sgu} that a balanced-budget rule can by itself create
-indeterminacy. None of these papers compares dates or vintages of GDP in the rule. Our search found no
+indeterminacy. None of these papers compares dates or vintages of GDP in the rule. We did not find an
 earlier statement that the date of the GDP figure in an issuance rule decides whether a bounded equilibrium
 exists.
 
@@ -697,12 +697,12 @@ Status of the claims. The statements and proofs of Sections~\ref{sec:rules} to~\
 the appendices were derived again by hand in a separate AI-assisted reading. It found no error in a
 statement or in a proof of the first draft. Two reported numbers of the two-asset computations were
 corrected, and the description of the rules of the United Kingdom and of the European Union was corrected
-against the primary documents. The reading reorganized the proofs around Lemmas~\ref{lem:factor}
-and~\ref{lem:nonlinear}, replaced the sign argument for indexed principal by the closed-form condition of
-Section~\ref{sec:vintage}, and added two things that the first draft did not have:
+against the primary documents. After that reading the proofs were reorganized around Lemmas~\ref{lem:factor}
+and~\ref{lem:nonlinear}, the sign argument for indexed principal was replaced by the closed-form condition of
+Section~\ref{sec:vintage}, and two things were added that the first draft did not have:
 Remark~\ref{rem:inverted}, which attributes the multiplicity at ordinary stickiness to the inverted region,
 and the computations for a 30 percent worker share in Section~\ref{sec:share}. These two additions were
-checked by two methods, a count of roots and a recursion in exact arithmetic, but they have had no reading
+checked by two methods, a count of roots and a recursion in exact arithmetic, but they have not been checked
 beyond that. A program written independently of the programs of the first draft tests every analytical
 statement from the model equations, in exact rational arithmetic; all its checks pass
 (Appendix~\ref{app:replication}). The Python programs of the first draft were run again and their checks pass.
@@ -710,7 +710,7 @@ A short program in JavaScript was not run again; its saved output is in the repo
 repeated in the independent program. The two-asset computations were run again and agree with the saved
 outputs to a relative difference of $3\times10^{-7}$, apart from residuals at the level of rounding error
 and one path with a plan of 16 quarters in pounds, on which the nonlinear solver took a different number of
-steps; that path is not used in the paper. The literature was searched again and each reference was checked
+steps; that path is not used in the paper. Each reference was checked
 against the record of its publisher or registry.
 
 Five limits should be kept in mind. First, the analytical results are local: they concern bounded
